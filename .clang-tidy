@@ -1,5 +1,5 @@
 #Up-to-date for clang-tidy-23
-#Changes must be synced with Ammonite (https://github.com/stuarthayhurst/libtangle)
+#Changes must be synced with Ammonite (https://github.com/stuarthayhurst/ammonite-engine)
 
 ---
 Checks: [
