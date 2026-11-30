@@ -45,6 +45,7 @@
       - Use `./launch.sh [OPTIONS] --valgrind` to run the tests through valgrind
       - Use `VALGRIND` to choose a different path for the `valgrind` binary
     - `BUILD_DIR` - Use a different directory for temporary build system files
+      - `./launch.sh` also respects this variable
     - `PREFIX_DIR` - Change the base install path
       - `INSTALL_DIR` - Install `libtangle.so` and `tangle.pc` to a different location
       - `HEADER_DIR` - Install libtangle headers to a different location
