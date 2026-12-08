@@ -1,6 +1,7 @@
 #ifndef INTERNALTHREADPOOL
 #define INTERNALTHREADPOOL
 
+#include "../group.hpp"
 #include "../thread.hpp"
 #include "../visibility.hpp"
 
