@@ -7,8 +7,6 @@
   - `sudo make install`
   - Optionally, run `sudo make headers` to install the headers
 
-comment on header installation as optional for dev
-
 ## Build system:
   - ### Targets:
     - `build` and `library` support `-j[CORE COUNT]`
