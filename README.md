@@ -26,6 +26,7 @@
   - `make`
   - `pkgconf`
   - `coreutils`
+  - `sed`
   - `python3`
   - `g++ (16+)` **OR** `clang++ (19+)`
     - If using clang++, use `CXX="clang++" make [TARGET]`
