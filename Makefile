@@ -10,18 +10,6 @@ INSTALL_DIR ?= $(PREFIX_DIR)/lib
 HEADER_DIR ?= $(PREFIX_DIR)/include
 PKG_CONF_INSTALL_DIR ?= $(INSTALL_DIR)/pkgconfig
 
-LIBRARY_VERSION := $(shell pkg-config --modversion data/tangle.pc)
-
-LIBRARY_NAME_FULL := libtangle.so.$(LIBRARY_VERSION)
-LIBRARY_NAME_MINOR := $(basename $(LIBRARY_NAME_FULL))
-LIBRARY_NAME_MAJOR := $(basename $(LIBRARY_NAME_MINOR))
-LIBRARY_NAME_BASE := $(basename $(LIBRARY_NAME_MAJOR))
-
-#Names and files that link to the build library
-LIBRARY_LINK_NAMES := $(LIBRARY_NAME_BASE) $(LIBRARY_NAME_MAJOR) $(LIBRARY_NAME_MINOR)
-LIBRARY_LINK_FILES := $(addprefix $(BUILD_DIR)/,$(LIBRARY_LINK_NAMES))
-
-
 TANGLE_OBJECTS_SOURCE := $(shell ls ./src/tangle/**/*.cpp)
 TANGLE_HEADERS_SOURCE := $(shell ls ./src/tangle/**/*.hpp)
 TANGLE_INCLUDE_HEADERS_SOURCE += $(shell ls ./src/include/tangle/**/*.hpp)
@@ -116,6 +104,17 @@ endif
 LDFLAGS_PRIVATE := $(shell sed -ne 's/^.*Libs.private: //p' data/tangle.pc)
 CFLAGS_PRIVATE := $(shell sed -ne 's/^.*Cflags.private: //p' data/tangle.pc)
 
+#Determine library name and version
+LIBRARY_VERSION := $(shell pkg-config --modversion data/tangle.pc)
+LIBRARY_NAME_FULL := libtangle.so.$(LIBRARY_VERSION)
+LIBRARY_NAME_MINOR := $(basename $(LIBRARY_NAME_FULL))
+LIBRARY_NAME_MAJOR := $(basename $(LIBRARY_NAME_MINOR))
+LIBRARY_NAME_BASE := $(basename $(LIBRARY_NAME_MAJOR))
+
+#Names and files that link to the build library
+LIBRARY_LINK_NAMES := $(LIBRARY_NAME_BASE) $(LIBRARY_NAME_MAJOR) $(LIBRARY_NAME_MINOR)
+LIBRARY_LINK_FILES := $(addprefix $(BUILD_DIR)/,$(LIBRARY_LINK_NAMES))
+
 #Library arguments
 LIBRARY_CXXFLAGS := $(CXXFLAGS) -fpic $(CFLAGS_PRIVATE)
 LIBRARY_LDFLAGS := $(LDFLAGS) "-Wl,-soname,$(LIBRARY_NAME_MINOR)" $(LDFLAGS_PRIVATE)
@@ -131,8 +130,10 @@ else
   CLIENT_PKG_CONF_FILE := tangle
 endif
 
-CLIENT_CXXFLAGS := $(CXXFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) --cflags $(CLIENT_PKG_CONF_FILE))
-CLIENT_LDFLAGS := $(LDFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) --libs $(CLIENT_PKG_CONF_FILE))
+CLIENT_CXXFLAGS := $(CXXFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) \
+                                 --cflags $(CLIENT_PKG_CONF_FILE))
+CLIENT_LDFLAGS := $(LDFLAGS) $(shell pkg-config $(CLIENT_PKG_CONF_ARGS) \
+                               --libs $(CLIENT_PKG_CONF_FILE))
 
 #Recipe-specific client arguments
 THREADTEST_EXTRA_LDFLAGS := -latomic
