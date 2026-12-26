@@ -11,6 +11,8 @@ import subprocess
 #Disclaimer: This isn't general purpose, and probably won't work for another project
 #This specifically works with the behaviour of this project's Makefile
 
+#Changes must be synced with Ammonite (https://github.com/stuarthayhurst/ammonite-engine)
+
 def lockedPrint(output, ending, lockFile):
   fcntl.flock(lockFile, fcntl.LOCK_EX)
   print(output, end = ending)
