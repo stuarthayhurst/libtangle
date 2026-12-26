@@ -206,7 +206,7 @@ $(OBJECT_DIR)/tangle/%.$(DEBUG_LINT_STRING): ./src/tangle/% .clang-tidy $(TANGLE
 	@touch "$@"
 
 
-.PHONY: build tests all threads debug debug-all library headers install uninstall lint_compile_commands run_lint run_lint_tests lint lint_tests lint_all clean
+.PHONY: build tests all threads debug debug-all library headers install uninstall lint_compile_commands run_lint run_lint_tests lint lint-tests lint-all clean
 
 
 # --------------------------------
@@ -272,9 +272,9 @@ run_lint: $(LINT_FILES)
 run_lint_tests: $(TEST_LINT_FILES)
 lint: lint_compile_commands
 	@$(MAKE) --no-print-directory run_lint
-lint_tests: lint_compile_commands
+lint-tests: lint_compile_commands
 	@$(MAKE) --no-print-directory run_lint_tests
-lint_all: lint lint_tests
+lint-all: lint lint-tests
 
 # --------------------------------
 # Utility / support phony recipes
