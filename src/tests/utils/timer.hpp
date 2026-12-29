@@ -1,3 +1,5 @@
+//Changes must be synced with Ammonite (https://github.com/stuarthayhurst/ammonite-engine)
+
 #ifndef TIMERUTILS
 #define TIMERUTILS
 

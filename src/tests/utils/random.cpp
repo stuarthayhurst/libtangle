@@ -1,3 +1,5 @@
+//Changes must be synced with libplankton (https://github.com/stuarthayhurst/libplankton)
+
 #include <random>
 
 #include "random.hpp"

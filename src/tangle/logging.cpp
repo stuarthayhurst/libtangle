@@ -1,3 +1,5 @@
+//Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
+
 #include <iostream>
 #include <mutex>
 #include <string>
