@@ -1,4 +1,4 @@
-//Changes must by copied to libplankton (https://github.com/stuarthayhurst/libplankton)
+//Changes must be copied to libplankton (https://github.com/stuarthayhurst/libplankton)
 
 #include <iostream>
 #include <mutex>
